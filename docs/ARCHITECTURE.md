@@ -65,7 +65,7 @@ Server → client
 | `newMessageReceived` | message DTO | the receiver's apps |
 | `messages_status` | `{ chatId, messageIds, status }` | the sender's apps |
 | `typing` / `stopTyping` | `{ chatId, senderId }` | the other person |
-| `isOnline` | `{ userId, online }` | people who share a chat with that user |
+| `isOnline` | `{ userId, online, lastSeenAt? }` | people who share a chat with that user. `lastSeenAt` (ISO time) comes with `online: false`: it is the same time saved on the user, so the header's "last seen" matches after a reload |
 | `onlineUsers` | `[userId]` | the socket that just connected |
 
 ## REST API
