@@ -17,6 +17,22 @@ export const formatListTime = (date?: string | Date) => {
 	return d.toLocaleDateString([], { day: '2-digit', month: '2-digit', year: '2-digit' });
 };
 
+/**
+ * "last seen today at 14:05", "last seen yesterday at 14:05", "last seen Monday at 14:05", "last seen 03/11/26".
+ * Same day wording as `formatListTime`, so the header and the chat list never disagree.
+ */
+export const formatLastSeen = (date?: string | Date | null) => {
+	if (!date) return '';
+	const d = new Date(date);
+	if (Number.isNaN(d.getTime())) return '';
+	const today = startOfToday();
+	const clock = formatClock(d);
+	if (d.getTime() >= today) return `last seen today at ${clock}`;
+	if (d.getTime() >= today - DAY) return `last seen yesterday at ${clock}`;
+	if (d.getTime() >= today - 6 * DAY) return `last seen ${formatListTime(d)} at ${clock}`;
+	return `last seen ${formatListTime(d)}`;
+};
+
 /** The label of a day separator inside a conversation */
 export const formatDayLabel = (date: string | Date) => {
 	const d = new Date(date);
