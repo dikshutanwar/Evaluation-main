@@ -1,0 +1,16 @@
+# One free Render web service: builds the web app, then runs the server (which serves it)
+# on an in-memory MongoDB seeded with the demo accounts. Data resets when the service restarts.
+services:
+  - type: web
+    name: vedaz-chat-dikshu
+    runtime: node
+    plan: free
+    branch: deploy
+    buildCommand: npm install && npm run build
+    startCommand: node server/scripts/dev-memory.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
